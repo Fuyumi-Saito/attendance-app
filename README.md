@@ -93,3 +93,7 @@ MySQLが起動直後で接続できない場合は、起動を待ってから実
 | 管理者       | `/admin/login` | （確認した値） | （確認した値） |
 
 会員登録後の認証メールは、[Mailpit](http://localhost:8025) で確認できます。
+
+## ER図
+
+![勤怠管理アプリのER図](public/images/attendance-er-diagram.png)
