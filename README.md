@@ -40,9 +40,26 @@ docker run --rm \
 
 ### 3. Sailを起動し、データベースを準備する
 
+まず、Sailを起動し、アプリキーを作成します。
+
 ```bash
 ./vendor/bin/sail up -d
 ./vendor/bin/sail artisan key:generate
+```
+
+次に、MySQLの起動状態を確認します。
+
+```bash
+./vendor/bin/sail ps
+```
+
+`mysql` の `STATUS` が `health: starting` の場合は、少し待ってから
+`./vendor/bin/sail ps` をもう一度実行してください。
+
+`mysql` が `healthy` になったら、次のコマンドでテーブルを作成し、
+動作確認用の初期データを登録します。
+
+```bash
 ./vendor/bin/sail artisan migrate --seed
 ```
 
